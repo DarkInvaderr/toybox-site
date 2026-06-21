@@ -1,0 +1,205 @@
+.cart-page {
+  min-height: calc(100vh - 70px);
+  padding: 50px 20px;
+  background: #fff7e6;
+}
+
+.cart-card {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: white;
+  padding: 36px;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.cart-card h1 {
+  margin-top: 0;
+  text-align: center;
+  color: #e87567;
+}
+
+.empty-cart {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty-cart h2 {
+  color: #ee9900;
+}
+
+.empty-cart a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: #75c8bf;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px;
+  border-radius: 18px;
+  background: #fffaf2;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item h2 {
+  margin: 0 0 10px;
+  color: #ee9900;
+  font-size: 21px;
+}
+
+.cart-item p {
+  margin-top: 0;
+  line-height: 1.5;
+}
+
+.cart-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.cart-price {
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  color: #e87567;
+  font-size: 18px;
+}
+
+.cart-price button {
+  border: none;
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: #e87567;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cart-total {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  text-align: right;
+  color: #24766e;
+}
+
+@media (max-width: 700px) {
+  .cart-card {
+    padding: 24px 18px;
+  }
+
+  .cart-item {
+    flex-direction: column;
+  }
+
+  .cart-price {
+    align-items: flex-start;
+  }
+  .quantity {
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #e6f7f4;
+  color: #24766e;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantity-button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 10px;
+  background: #75c8bf;
+  color: white;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.quantity {
+  min-width: 42px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #e6f7f4;
+  color: #24766e;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.arrived-button,
+.cancel-button {
+  border: none;
+  border-radius: 14px;
+  padding: 10px 14px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.arrived-button {
+  background: #75c8bf;
+}
+
+.cancel-button {
+  background: #d28a63;
+}
+
+.rating-box {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stars {
+  display: flex;
+  gap: 4px;
+}
+
+.star-button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #d8d8d8;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.star-button.active {
+  color: #ee9900;
+}
+
+.rating-box small {
+  color: #777;
+}
+}

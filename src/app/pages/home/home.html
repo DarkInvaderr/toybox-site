@@ -1,0 +1,111 @@
+<section class="catalog">
+  <h2>Katalog igračaka</h2>
+
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Pretraži po nazivu, opisu, tipu, ceni, recenziji..."
+      [(ngModel)]="searchText"
+      (input)="filterToys()"
+    />
+
+    <select [(ngModel)]="selectedType" (change)="filterToys()">
+      <option value="">Svi tipovi</option>
+      <option value="Slagalica">Slagalica</option>
+      <option value="Plišana igračka">Plišana igračka</option>
+      <option value="Kockice">Kockice</option>
+      <option value="Slikovnica">Slikovnica</option>
+      <option value="Figura">Figura</option>
+      <option value="Lutka">Lutka</option>
+      <option value="Set za igru">Set za igru</option>
+      <option value="Vozilo">Vozilo</option>
+      <option value="Kreativna igračka">Kreativna igračka</option>
+      <option value="Edukativna igračka">Edukativna igračka</option>
+    </select>
+
+    <select [(ngModel)]="selectedAge" (change)="filterToys()">
+      <option value="">Svi uzrasti</option>
+      <option value="1+">1+</option>
+      <option value="2+">2+</option>
+      <option value="3+">3+</option>
+      <option value="4+">4+</option>
+      <option value="5+">5+</option>
+      <option value="6+">6+</option>
+      <option value="7+">7+</option>
+    </select>
+
+    <select [(ngModel)]="selectedTargetGroup" (change)="filterToys()">
+      <option value="">Sve ciljne grupe</option>
+      <option value="Svi">Svi</option>
+      <option value="Dečak">Dečak</option>
+      <option value="Devojčica">Devojčica</option>
+    </select>
+
+    <button type="button" (click)="resetFilters()">Resetuj</button>
+  </div>
+
+  <div class="toy-grid">
+    @for (toy of filteredToys; track toy.id) {
+      <div class="toy-card" [class.expanded]="selectedToy?.id === toy.id">
+        <h3>{{ toy.name }}</h3>
+        <p>{{ toy.description }}</p>
+
+        <div class="toy-info">
+          <span>Tip: {{ toy.type }}</span>
+          <span>Uzrast: {{ toy.age }}</span>
+          <span>Grupa: {{ toy.targetGroup }}</span>
+          <span>Cena: {{ toy.price }} RSD</span>
+        </div>
+
+        @if (selectedToy?.id === toy.id) {
+          <div class="expanded-details">
+            <p>
+              <strong>Datum proizvodnje:</strong>
+              {{ toy.productionDate }}
+            </p>
+
+            <h4>Recenzije</h4>
+
+            <ul>
+              @for (review of toy.reviews; track review) {
+                <li>{{ review }}</li>
+              }
+            </ul>
+
+            <div class="details-actions">
+              <button
+                class="reserve-btn"
+                type="button"
+                (click)="reserveToy(toy)"
+              >
+                Rezerviši igračku
+              </button>
+
+              <button
+                class="close-details-btn"
+                type="button"
+                (click)="closeDetails()"
+              >
+                Zatvori detalje
+              </button>
+            </div>
+
+            @if (reservationMessage) {
+              <p
+                class="reservation-message"
+                [class.success]="reservationSuccess"
+                [class.error]="!reservationSuccess"
+              >
+                {{ reservationMessage }}
+              </p>
+            }
+          </div>
+        } @else {
+          <button type="button" (click)="showDetails(toy)">
+            Detalji
+          </button>
+        }
+      </div>
+    }
+  </div>
+</section>

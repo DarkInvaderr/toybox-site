@@ -1,0 +1,137 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>Moj profil</h1>
+
+    <p class="subtitle">
+      Ovde možete pregledati i izmeniti podatke svog ToyBox naloga.
+    </p>
+
+    <form (ngSubmit)="saveProfile()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">Ime</label>
+          <input
+            id="firstName"
+            type="text"
+            [(ngModel)]="firstName"
+            name="firstName"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Prezime</label>
+          <input
+            id="lastName"
+            type="text"
+            [(ngModel)]="lastName"
+            name="lastName"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email adresa</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Telefon</label>
+        <input
+          id="phone"
+          type="text"
+          [(ngModel)]="phone"
+          name="phone"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="address">Adresa</label>
+        <input
+          id="address"
+          type="text"
+          [(ngModel)]="address"
+          name="address"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="favoriteToyTypes">Omiljene vrste igračaka</label>
+        <input
+          id="favoriteToyTypes"
+          type="text"
+          [(ngModel)]="favoriteToyTypes"
+          name="favoriteToyTypes"
+        />
+        <small>Odvoji vrste igračaka zarezom.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Lozinka</label>
+        <input
+          id="password"
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+        />
+      </div>
+
+      <button type="submit" class="register-button">
+        Sačuvaj izmene
+      </button>
+    </form>
+
+    @if (message) {
+      <p class="message" [class.success]="isSuccess" [class.error]="!isSuccess">
+        {{ message }}
+      </p>
+    }
+<section class="purchase-history">
+  <h2>Istorija kupovine</h2>
+
+  @if (purchaseHistory.length === 0) {
+    <p class="history-empty">
+      Još nemate pristigle igračke u istoriji kupovine.
+    </p>
+  } @else {
+    <div class="history-list">
+      @for (reservation of purchaseHistory; track reservation.id) {
+        <div class="history-item">
+          <div>
+            <h3>{{ reservation.toy.name }}</h3>
+            <p>{{ reservation.toy.description }}</p>
+
+            <span>
+              Količina: x{{ reservation.quantity }}
+            </span>
+          </div>
+
+          <div class="history-rating">
+            <strong>
+              {{ reservation.toy.price * reservation.quantity }} RSD
+            </strong>
+
+            @if (reservation.rating) {
+              <span class="rating-result">
+                Ocena: {{ reservation.rating }}/5 ★
+              </span>
+            } @else {
+              <span class="not-rated">
+                Igračka još nije ocenjena
+              </span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>
+    <button class="logout-button" type="button" (click)="logout()">
+      Odjavi se
+    </button>
+  </div>
+</div>

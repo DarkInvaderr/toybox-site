@@ -1,0 +1,118 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>Registracija</h1>
+    <p class="subtitle">
+      Napravite ToyBox nalog kako biste mogli da rezervišete igračke.
+    </p>
+
+    <form (ngSubmit)="register()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">Ime</label>
+          <input
+            id="firstName"
+            type="text"
+            [(ngModel)]="firstName"
+            name="firstName"
+            placeholder="Unesite ime"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Prezime</label>
+          <input
+            id="lastName"
+            type="text"
+            [(ngModel)]="lastName"
+            name="lastName"
+            placeholder="Unesite prezime"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email adresa</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          placeholder="primer@email.com"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Telefon</label>
+        <input
+          id="phone"
+          type="text"
+          [(ngModel)]="phone"
+          name="phone"
+          placeholder="06x xxx xxxx"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="address">Adresa</label>
+        <input
+          id="address"
+          type="text"
+          [(ngModel)]="address"
+          name="address"
+          placeholder="Ulica i broj, grad"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="favoriteToyTypes">Omiljene vrste igračaka</label>
+        <input
+          id="favoriteToyTypes"
+          type="text"
+          [(ngModel)]="favoriteToyTypes"
+          name="favoriteToyTypes"
+          placeholder="Na primer: kockice, slagalice, plišane igračke"
+        />
+        <small>Odvoji vrste igračaka zarezom.</small>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="password">Lozinka</label>
+          <input
+            id="password"
+            type="password"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Unesite lozinku"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Potvrdi lozinku</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            [(ngModel)]="confirmPassword"
+            name="confirmPassword"
+            placeholder="Ponovite lozinku"
+          />
+        </div>
+      </div>
+
+      <button type="submit" class="register-button">
+        Registruj se
+      </button>
+    </form>
+
+    @if (message) {
+      <p class="message" [class.success]="isSuccess" [class.error]="!isSuccess">
+        {{ message }}
+      </p>
+    }
+
+    <p class="login-link">
+      Već imate nalog?
+     <a routerLink="/login">Prijavite se</a>
+    </p>
+  </div>
+</div>

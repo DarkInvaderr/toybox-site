@@ -1,0 +1,176 @@
+.catalog {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 45px 50px 80px;
+}
+
+.catalog h2 {
+  margin: 0 0 28px;
+  text-align: center;
+  font-size: 36px;
+  color: #e87567;
+}
+
+.filters {
+  width: 100%;
+  background: white;
+  padding: 22px;
+  margin-bottom: 32px;
+  border-radius: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.filters input {
+  flex: 2 1 320px;
+}
+
+.filters select {
+  flex: 1 1 180px;
+}
+
+.filters input,
+.filters select {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 15px;
+  background: white;
+}
+
+.filters button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #e87567;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.toy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+  gap: 24px;
+}
+
+.toy-card {
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.toy-card h3 {
+  margin: 0 0 14px;
+  color: #ee9900;
+  font-size: 21px;
+}
+
+.toy-card p {
+  line-height: 1.5;
+}
+
+.toy-info {
+  margin: 18px 0;
+  padding: 16px;
+  background: #fffaf2;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.toy-card button,
+.reserve-btn,
+.close-details-btn {
+  border: none;
+  border-radius: 16px;
+  padding: 11px 18px;
+  background: #75c8bf;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.toy-card.expanded {
+  grid-column: span 2;
+  text-align: left;
+}
+
+.toy-card.expanded h3,
+.toy-card.expanded > p {
+  text-align: center;
+}
+
+.expanded-details {
+  max-width: 650px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.expanded-details h4 {
+  margin: 18px 0 8px;
+  color: #ee9900;
+  font-size: 20px;
+}
+
+.expanded-details ul {
+  margin: 0 0 20px;
+  padding-left: 20px;
+}
+
+.expanded-details li {
+  margin-bottom: 8px;
+}
+
+.details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.close-details-btn {
+  margin-left: 0;
+  background: #e87567;
+}
+
+@media (max-width: 700px) {
+  .catalog {
+    padding: 30px 18px 60px;
+  }
+
+  .catalog h2 {
+    font-size: 28px;
+  }
+
+  .toy-card.expanded {
+    grid-column: auto;
+  }
+  .reservation-message {
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+
+.reservation-message.success {
+  background: #e6f7f4;
+  color: #24766e;
+}
+
+.reservation-message.error {
+  background: #fff0ee;
+  color: #c6534b;
+}
+}

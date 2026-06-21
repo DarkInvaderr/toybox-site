@@ -1,0 +1,109 @@
+<section class="cart-page">
+  <div class="cart-card">
+    <h1>Korpa rezervacija</h1>
+
+    @if (reservations.length === 0) {
+      <div class="empty-cart">
+        <h2>Korpa je prazna</h2>
+        <p>Još niste rezervisali nijednu igračku.</p>
+        <a routerLink="/">Pogledaj igračke</a>
+      </div>
+    } @else {
+      <div class="cart-list">
+        @for (reservation of reservations; track reservation.id) {
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <h2>{{ reservation.toy.name }}</h2>
+              <p>{{ reservation.toy.description }}</p>
+
+              <div class="cart-details">
+                <span><strong>Tip:</strong> {{ reservation.toy.type }}</span>
+                <span><strong>Uzrast:</strong> {{ reservation.toy.age }}</span>
+                <span><strong>Status:</strong> {{ reservation.status }}</span>
+                <span><strong>Rezervisano:</strong> {{ reservation.reservedAt }}</span>
+              </div>
+
+              @if (isArrived(reservation.status)) {
+                <div class="rating-box">
+                  <span><strong>Ocenite igračku:</strong></span>
+
+                  <div class="stars">
+                    @for (star of [1, 2, 3, 4, 5]; track star) {
+                      <button
+                        type="button"
+                        class="star-button"
+                        [class.active]="star <= (reservation.rating ?? 0)"
+                        (click)="setRating(reservation.id, star)"
+                      >
+                        ★
+                      </button>
+                    }
+                  </div>
+
+                  @if (reservation.rating) {
+                    <small>Vaša ocena: {{ reservation.rating }}/5</small>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="cart-price">
+              <div class="quantity-controls">
+                <button
+                  type="button"
+                  class="quantity-button"
+                  (click)="changeQuantity(reservation.id, -1)"
+                >
+                  −
+                </button>
+
+                <span class="quantity">x{{ reservation.quantity }}</span>
+
+                <button
+                  type="button"
+                  class="quantity-button"
+                  (click)="changeQuantity(reservation.id, 1)"
+                >
+                  +
+                </button>
+              </div>
+
+              <strong>
+                {{ reservation.toy.price * reservation.quantity }} RSD
+              </strong>
+
+              @if (reservation.status === 'rezervisano') {
+                <button
+                  type="button"
+                  class="arrived-button"
+                  (click)="changeStatus(reservation.id, 'pristiglo')"
+                >
+                  Označi kao pristiglo
+                </button>
+
+                <button
+                  type="button"
+                  class="cancel-button"
+                  (click)="changeStatus(reservation.id, 'otkazano')"
+                >
+                  Otkaži rezervaciju
+                </button>
+              }
+
+              <button
+                type="button"
+                (click)="removeReservation(reservation.id)"
+              >
+                Ukloni iz korpe
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="cart-total">
+        <h2>Ukupno: {{ totalPrice }} RSD</h2>
+      </div>
+    }
+  </div>
+</section>
